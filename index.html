@@ -45,9 +45,6 @@
       screen.focus();
       screen.addEventListener("click", function () {
         screen.focus();
-        if (emulator && emulator.lock_mouse) {
-          emulator.lock_mouse();
-        }
       });
 
       var emulator = new V86({
@@ -60,6 +57,7 @@
         bzimage: { url: "bzimage" },
         initrd: { url: "alpine-web-updated.cpio.gz" },
         cmdline: "tsc=reliable mitigations=off random.trust_cpu=on rdinit=/sbin/init",
+        network_relay_url: "wss://relay.widgetry.org/",
         autostart: true,
       });
     };
