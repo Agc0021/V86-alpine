@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Custom Alpine Linux on v86</title>
+  <script src="libv86.js"></script>
+</head>
+<body style="background: #111; color: #eee; font-family: monospace;">
+  <div id="screen_container">
+    <div style="white-space: pre; font: 14px monospace; line-height: 14px"></div>
+    <canvas style="display: none"></canvas>
+  </div>
+
+  <script>
+    window.onload = function () {
+      var emulator = new V86({
+        wasm_path: "v86.wasm",
+        memory_size: 256 * 1024 * 1024,
+        vga_memory_size: 8 * 1024 * 1024,
+        screen_container: document.getElementById("screen_container"),
+        bios: {
+          url: "seabios.bin",
+        },
+        vga_bios: {
+          url: "vgabios.bin",
+        },
+        bzimage: {
+          url: "bzimage",
+        },
+        initrd: {
+          url: "alpine-web-updated.cpio.gz",
+        },
+        cmdline: "tsc=reliable mitigations=off random.trust_cpu=on",
+        autostart: true,
+      });
+    };
+  </script>
+</body>
+</html>
