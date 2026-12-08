@@ -25,7 +25,7 @@
         vga_bios: { url: "vgabios.bin" },
         bzimage: { url: "bzimage" },
         initrd: { url: "alpine-web-updated.cpio.gz" },
-        cmdline: "quiet console=tty1",
+        cmdline: "quiet console=tty1 rdinit=/sbin/init",
         acpi: false,
         network_relay_url: "fetch",
         autostart: true
