@@ -1,64 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html>
 <head>
   <meta charset="utf-8">
   <title>Custom Alpine Linux on v86</title>
-  <script src="libv86.js"></script>
   <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-      overflow: hidden;
-    }
-    #screen_container {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: text;
-    }
-    #screen_container div {
-      white-space: pre;
-      font-family: monospace;
-      font-size: 2.4vh;
-      line-height: 2.5vh;
-      color: #eee;
-    }
-    #screen_container canvas {
-      display: none;
-    }
+    body { background: #000; color: #fff; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    #screen_container { white-space: pre; font: 14px monospace; line-height: 14px; }
   </style>
+  <script src="libv86.js"></script>
 </head>
 <body>
-  <div id="screen_container" tabindex="0">
+  <div id="screen_container">
     <div></div>
-    <canvas></canvas>
+    <canvas style="display:none"></canvas>
   </div>
-
   <script>
     window.onload = function () {
-      var screen = document.getElementById("screen_container");
-      screen.focus();
-      screen.addEventListener("click", function () {
-        screen.focus();
-      });
-
-      var emulator = new V86({
+      new V86({
         wasm_path: "v86.wasm",
         memory_size: 256 * 1024 * 1024,
         vga_memory_size: 8 * 1024 * 1024,
-        screen_container: screen,
+        screen_container: document.getElementById("screen_container"),
         bios: { url: "seabios.bin" },
         vga_bios: { url: "vgabios.bin" },
         bzimage: { url: "bzimage" },
         initrd: { url: "alpine-web-updated.cpio.gz" },
-        cmdline: "tsc=reliable mitigations=off random.trust_cpu=on rdinit=/sbin/init",
+        cmdline: "quiet console=tty1",
+        acpi: false,
         network_relay_url: "fetch",
-        autostart: true,
+        autostart: true
       });
     };
   </script>
